@@ -1,0 +1,33 @@
+{
+  "ham_kayit": 9681,
+  "eksik_silinen": 1,
+  "mukerrer_silinen": 399,
+  "celiski_toplam_grup": 558,
+  "celiski_cogunluk_cozulen": 3,
+  "celiski_olumsuz_kurtarilan": 358,
+  "celiski_silinen": 394,
+  "aykiri_silinen": 95,
+  "temiz_kayit": 8431,
+  "q99_kelime_ust_sinir": 1142.8,
+  "ortalama_kelime": 153.53,
+  "medyan_kelime": 26.0,
+  "std_kelime": 241.47,
+  "sinif_dagilimi": {
+    "Nötr": 4754,
+    "Olumlu": 2697,
+    "Olumsuz": 980
+  },
+  "etiket_kaynagi_dagilimi": {
+    "orijinal": 8072,
+    "olumsuz_kurtarilan": 358,
+    "cogunluk_oyu": 1
+  },
+  "icerik_guvenlik_dagilimi": {
+    "Genel / Aile İçeriği": 8386,
+    "Hassas İçerik (+18)": 45
+  },
+  "kaynak_dagilimi": {
+    "aliemre_finans": 5088,
+    "bist_kap": 3343
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "ogrenci": "Simagül Biçer",
+  "numara": "363425017",
+  "egitim_sayisi": 6816,
+  "egitim_orijinal_sayisi": 6457,
+  "egitim_kurtarilan_sayisi": 359,
+  "test_sayisi": 1615,
+  "en_iyi_model": "KNN (Kosinüs)",
+  "en_iyi_model_key": "knn",
+  "en_iyi_f1_macro": 0.6278,
+  "eda": {
+    "ham_kayit": 9681,
+    "eksik_silinen": 1,
+    "mukerrer_silinen": 399,
+    "celiski_toplam_grup": 558,
+    "celiski_cogunluk_cozulen": 3,
+    "celiski_olumsuz_kurtarilan": 358,
+    "celiski_silinen": 394,
+    "aykiri_silinen": 95,
+    "temiz_kayit": 8431,
+    "q99_kelime_ust_sinir": 1142.8,
+    "ortalama_kelime": 153.53,
+    "medyan_kelime": 26.0,
+    "std_kelime": 241.47,
+    "sinif_dagilimi": {
+      "Nötr": 4754,
+      "Olumlu": 2697,
+      "Olumsuz": 980
+    },
+    "etiket_kaynagi_dagilimi": {
+      "orijinal": 8072,
+      "olumsuz_kurtarilan": 358,
+      "cogunluk_oyu": 1
+    },
+    "icerik_guvenlik_dagilimi": {
+      "Genel / Aile İçeriği": 8386,
+      "Hassas İçerik (+18)": 45
+    },
+    "kaynak_dagilimi": {
+      "aliemre_finans": 5088,
+      "bist_kap": 3343
+    }
+  },
+  "modeller": [
+    {
+      "model_adi": "Multinomial Naive Bayes (Baz)",
+      "accuracy": 0.6706,
+      "precision_macro": 0.5712,
+      "recall_macro": 0.6026,
+      "f1_macro": 0.574,
+      "f1_weighted": 0.6805,
+      "olumsuz_recall": 0.379,
+      "olumsuz_f1": 0.3197,
+      "cv_f1_macro": 0.6275,
+      "train_f1_macro": 0.6578,
+      "overfitting_farki": 0.0837,
+      "en_iyi_parametreler": {
+        "alpha": 1.0
+      },
+      "sinif_bazli": {
+        "Olumlu": {
+          "precision": 0.58,
+          "recall": 0.7852,
+          "f1": 0.6672,
+          "support": 540
+        },
+        "Nötr": {
+          "precision": 0.8571,
+          "recall": 0.6435,
+          "f1": 0.7351,
+          "support": 951
+        },
+        "Olumsuz": {
+          "precision": 0.2765,
+          "recall": 0.379,
+          "f1": 0.3197,
+          "support": 124
+        }
+      },
+      "key": "multinomial_nb",
+      "egitim_suresi_sn": 0.72
+    },
+    {
+      "model_adi": "Complement Naive Bayes",
+      "accuracy": 0.657,
+      "precision_macro": 0.593,
+      "recall_macro": 0.6408,
+      "f1_macro": 0.589,
+      "f1_weighted": 0.6651,
+      "olumsuz_recall": 0.5081,
+      "olumsuz_f1": 0.3987,
+      "cv_f1_macro": 0.6256,
+      "train_f1_macro": 0.6577,
+      "overfitting_farki": 0.0687,
+      "en_iyi_parametreler": {
+        "alpha": 1.0,
+        "norm": false
+      },
+      "sinif_bazli": {
+        "Olumlu": {
+          "precision": 0.5595,
+          "recall": 0.8444,
+          "f1": 0.6731,
+          "support": 540
+        },
+        "Nötr": {
+          "precision": 0.8914,
+          "recall": 0.5699,
+          "f1": 0.6953,
+          "support": 951
+        },
+        "Olumsuz": {
+          "precision": 0.3281,
+          "recall": 0.5081,
+          "f1": 0.3987,
+          "support": 124
+        }
+      },
+      "key": "complement_nb",
+      "egitim_suresi_sn": 1.38
+    },
+    {
+      "model_adi": "Karar Ağacı (Dengeli)",
+      "accuracy": 0.6793,
+      "precision_macro": 0.5977,
+      "recall_macro": 0.574,
+      "f1_macro": 0.5686,
+      "f1_weighted": 0.6684,
+      "olumsuz_recall": 0.4355,
+      "olumsuz_f1": 0.3816,
+      "cv_f1_macro": 0.6313,
+      "train_f1_macro": 0.7149,
+      "overfitting_farki": 0.1463,
+      "en_iyi_parametreler": {
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "ccp_alpha": 0.0005
+      },
+      "sinif_bazli": {
+        "Olumlu": {
+          "precision": 0.7453,
+          "recall": 0.4389,
+          "f1": 0.5524,
+          "support": 540
+        },
+        "Nötr": {
+          "precision": 0.7083,
+          "recall": 0.8475,
+          "f1": 0.7717,
+          "support": 951
+        },
+        "Olumsuz": {
+          "precision": 0.3396,
+          "recall": 0.4355,
+          "f1": 0.3816,
+          "support": 124
+        }
+      },
+      "key": "decision_tree",
+      "egitim_suresi_sn": 180.73
+    },
+    {
+      "model_adi": "KNN (Kosinüs)",
+      "accuracy": 0.7474,
+      "precision_macro": 0.6333,
+      "recall_macro": 0.6249,
+      "f1_macro": 0.6278,
+      "f1_weighted": 0.7442,
+      "olumsuz_recall": 0.3871,
+      "olumsuz_f1": 0.3825,
+      "cv_f1_macro": 0.6667,
+      "train_f1_macro": 0.9983,
+      "overfitting_farki": 0.3706,
+      "en_iyi_parametreler": {
+        "n_neighbors": 5,
+        "weights": "distance"
+      },
+      "sinif_bazli": {
+        "Olumlu": {
+          "precision": 0.7119,
+          "recall": 0.6222,
+          "f1": 0.664,
+          "support": 540
+        },
+        "Nötr": {
+          "precision": 0.81,
+          "recall": 0.8654,
+          "f1": 0.8368,
+          "support": 951
+        },
+        "Olumsuz": {
+          "precision": 0.378,
+          "recall": 0.3871,
+          "f1": 0.3825,
+          "support": 124
+        }
+      },
+      "key": "knn",
+      "egitim_suresi_sn": 33.86
+    }
+  ],
+  "hata_analizi_ornekleri": [
+    {
+      "metin": "özel durum açıklaması genel fabrika binası hk kapta yayınlanma tarihi saati kamuyu aydınlatma platformu diriteks diriliş tekstil sanayi ticaret özel durum açıkl",
+      "gercek": "Olumsuz",
+      "tahmin": "Nötr"
+    },
+    {
+      "metin": "fin kompanyası yıt corporation tahko kayak spa kurortunun yakınlarında yaklaşık kaliteli tatil evi inşa etmeyi planlıyor",
+      "gercek": "Olumlu",
+      "tahmin": "Nötr"
+    },
+    {
+      "metin": "yabancı yatırımlarla birleştiğinde solteq ilginç fırsatlar yaratır",
+      "gercek": "Olumlu",
+      "tahmin": "Nötr"
+    },
+    {
+      "metin": "grid uzun vadede ila arasında sınırlama altında dıa göstermektedir bugünkü seviyelerin ötesinde aralığın içine herhangi rally çöküşe yol açar",
+      "gercek": "Olumsuz",
+      "tahmin": "Olumlu"
+    },
+    {
+      "metin": "sdlp cpgx twtr bıta labu fb tsla ete sdrl autocharts",
+      "gercek": "Olumlu",
+      "tahmin": "Olumsuz"
+    },
+    {
+      "metin": "ayrıca mıd ler zaman çevrimiçi tam internet taramalarını mümkün kılar",
+      "gercek": "Nötr",
+      "tahmin": "Olumlu"
+    },
+    {
+      "metin": "işlem sırası durdurma bildirimi akfgy işlem sırasında devre kesici uygulaması başlamıştır kamuyu aydınlatma platformu borsa istanbul bıstech devre kesici uygula",
+      "gercek": "Olumsuz",
+      "tahmin": "Nötr"
+    },
+    {
+      "metin": "autotankın satılması asponun sermaye yapısını güçlendirecek yorumladı gustav nyberg aspo ceo",
+      "gercek": "Olumlu",
+      "tahmin": "Nötr"
+    }
+  ],
+  "toplam_sure_sn": 257.5
+}

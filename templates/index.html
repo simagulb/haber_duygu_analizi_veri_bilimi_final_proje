@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haber Masası | Türkçe Haber Duygu Analizi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="masthead">
+        <div class="masthead-inner">
+            <div class="masthead-meta">
+                <span class="kicker">EDİTORYAL DUYGU ANALİTİĞİ &amp; İÇERİK GÜVENLİĞİ</span>
+                <span class="meta-sep">•</span>
+                <span class="kicker-muted">Eğitim Alanı: Türkçe Finans &amp; BIST KAP</span>
+                <span class="status-pill"><span class="status-dot"></span>Model Aktif</span>
+            </div>
+
+            <div class="masthead-main">
+                <div class="brand">
+                    <div class="logo-mark" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+                            <path d="M18 14h-8"/>
+                            <path d="M15 18h-5"/>
+                            <path d="M10 6h8v4h-8V6Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Haberlerin Duygu Analizi</h1>
+                        <p class="subtitle">Simagül Biçer (363425017) &mdash; Veri Bilimi ve Uygulamalı Makine Öğrenmesi</p>
+                    </div>
+                </div>
+                <button id="themeToggle" class="btn-ghost" title="Temayı Değiştir">Açık Tema</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="tabs-bar" role="tablist">
+        <div class="tabs-inner">
+            <button class="tab active" data-tab="tab-analiz">01. Canlı Analiz Stüdyosu</button>
+            <button class="tab" data-tab="tab-eda">02. Veri Seti ve EDA</button>
+            <button class="tab" data-tab="tab-model">03. Model Performansı ve CV</button>
+            <button class="tab" data-tab="tab-api">04. API Test ve Rapor</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- SEKME 1: CANLI ANALİZ -->
+        <section id="tab-analiz" class="tab-panel active">
+            <div class="grid-2">
+                <div class="card editorial-card">
+                    <div class="card-head">
+                        <span class="section-tag">HABER GİRİŞİ</span>
+                        <h2>Tekil Haber Analizi</h2>
+                    </div>
+                    <p class="muted">Duygu tahmini <strong>Türkçe Finans &amp; BIST KAP</strong> verisiyle eğitilen ML modelinden, <strong>+18 / Aile</strong> etiketi ise bağımsız kural tabanlı güvenlik filtresinden gelir.</p>
+                    <textarea id="haberInput" placeholder="Analiz edilecek Türkçe haber başlığını veya metnini buraya yazın..."></textarea>
+
+                    <div class="action-bar">
+                        <button id="btnAnaliz" class="btn-primary">Duygu Analizi Yap</button>
+                    </div>
+
+                    <div class="samples-wrap">
+                        <span class="samples-label">Hızlı Test Başlıkları</span>
+                        <div class="btn-row">
+                            <button class="btn-chip chip-pos" data-sample="Şirketin net kârı geçen yıla göre yüzde 25 artarak rekor seviyeye ulaştı.">Olumlu</button>
+                            <button class="btn-chip chip-neg" data-sample="Şirket ağır zarar açıkladı, ortaklık aleyhine dava açıldı ve satışlar sert düştü.">Olumsuz</button>
+                            <button class="btn-chip chip-neu" data-sample="Yönetim kurulu olağan genel kurul toplantısını haftaya çarşamba günü gerçekleştirecek.">Nötr</button>
+                            <button class="btn-chip danger-chip" data-sample="Gece saatlerinde çıkan silahlı çatışma ve saldırıda iki kişi yaralandı.">+18 Hassas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card editorial-card" id="sonucCard">
+                    <div class="card-head">
+                        <span class="section-tag">SINIFLANDIRMA RAPORU</span>
+                        <h2>Tahmin Sonucu</h2>
+                    </div>
+
+                    <div id="bosSonuc" class="empty-state">
+                        <div class="empty-icon" aria-hidden="true">✦</div>
+                        <p>Analiz etmek için sol alana bir haber metni yazın veya <strong>Hızlı Test Başlıkları</strong>ndan birini seçin.</p>
+                    </div>
+
+                    <div id="doluSonuc" class="hidden">
+                        <div class="result-badges">
+                            <span id="duyguBadge" class="badge"></span>
+                            <span id="guvenlikBadge" class="badge"></span>
+                            <span id="modelMeta" class="meta-pill"></span>
+                        </div>
+
+                        <div class="prob-list">
+                            <div class="prob-item">
+                                <span class="prob-name">Olumlu</span>
+                                <div class="bar-bg"><div id="barOlumlu" class="bar-fill bg-olumlu"></div></div>
+                                <strong id="pctOlumlu" class="mono">%0</strong>
+                            </div>
+                            <div class="prob-item">
+                                <span class="prob-name">Nötr</span>
+                                <div class="bar-bg"><div id="barNotr" class="bar-fill bg-notr"></div></div>
+                                <strong id="pctNotr" class="mono">%0</strong>
+                            </div>
+                            <div class="prob-item">
+                                <span class="prob-name">Olumsuz</span>
+                                <div class="bar-bg"><div id="barOlumsuz" class="bar-fill bg-olumsuz"></div></div>
+                                <strong id="pctOlumsuz" class="mono">%0</strong>
+                            </div>
+                        </div>
+
+                        <div id="alanUyariBox" class="info-box warn-box hidden"></div>
+                        <div id="guvenlikDetay" class="info-box danger-box hidden"></div>
+
+                        <div class="clean-preview">
+                            <span class="clean-label">İşlenen Türkçe Metin</span>
+                            <span id="temizMetin">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kiyaslamaCard" class="card hidden">
+                <div class="card-head">
+                    <span class="section-tag">ALGORİTMA KIYASLAMASI</span>
+                    <h2>3 Modelin Canlı Tahmin Karşılaştırması</h2>
+                </div>
+                <div id="kiyaslamaGrid" class="grid-3"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <span class="section-tag">TOPLU TARAMA</span>
+                    <h2>Günlük Haber Akışı Analizi</h2>
+                </div>
+                <p class="muted">Her satıra bir haber başlığı yazarak toplu duygu tonunu ve +18 / Aile içeriği dağılımını tek seferde çıkarın.</p>
+                <textarea id="topluInput" rows="4" placeholder="Her satıra bir haber başlığı yazın..."></textarea>
+                <div class="btn-row">
+                    <button id="btnToplu" class="btn-primary">Toplu Analiz Yap</button>
+                    <button id="btnTopluOrnek" class="btn-chip">Örnek Akışı Doldur</button>
+                </div>
+                <div id="topluSonuc" class="hidden">
+                    <div id="topluOzet" class="kpi-row"></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Haber Başlığı</th>
+                                    <th>Duygu</th>
+                                    <th>Güven</th>
+                                    <th>İçerik Güvenliği</th>
+                                    <th>Alan Notu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topluTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 2: VERİ SETİ & EDA -->
+        <section id="tab-eda" class="tab-panel">
+            <div class="section-intro">
+                <span class="section-tag">KEŞİFÇİ VERİ ANALİZİ</span>
+                <h2>Türkçe Haber Veri Seti İstatistikleri ve Grafikler</h2>
+            </div>
+            <div id="edaKpiRow" class="kpi-row"></div>
+            <div class="gallery-grid">
+                <div class="card img-card"><h3>1. Duygu Sınıfı Dağılımı</h3><img src="/grafikler/01_sinif_dagilimi.png" alt="Sınıf Dağılımı"></div>
+                <div class="card img-card"><h3>2. Kelime Uzunluğu Histogramı</h3><img src="/grafikler/02_kelime_uzunlugu_histogram.png" alt="Histogram"></div>
+                <div class="card img-card"><h3>3. Sınıflara Göre Boxplot</h3><img src="/grafikler/03_sinif_uzunluk_boxplot.png" alt="Boxplot"></div>
+                <div class="card img-card"><h3>4. Kelime ve Karakter İlişkisi</h3><img src="/grafikler/04_kelime_karakter_scatter.png" alt="Scatter"></div>
+                <div class="card img-card"><h3>5. Korelasyon Isı Haritası</h3><img src="/grafikler/05_ozellik_korelasyon_heatmap.png" alt="Heatmap"></div>
+                <div class="card img-card span-2"><h3>6. Sınıflara Göre En Ayırt Edici Türkçe Kelimeler</h3><img src="/grafikler/06_sinif_ayirt_edici_kelimeler.png" alt="Ayırt Edici Kelimeler"></div>
+            </div>
+        </section>
+
+        <!-- SEKME 3: MODEL PERFORMANSI -->
+        <section id="tab-model" class="tab-panel">
+            <div class="card">
+                <div class="card-head">
+                    <span class="section-tag">DEĞERLENDİRME METRİKLERİ</span>
+                    <h2>Algoritma Karşılaştırması ve 5-Katlı Stratified CV</h2>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Accuracy</th>
+                                <th>Macro-F1</th>
+                                <th>Weighted-F1</th>
+                                <th>Olumsuz Recall</th>
+                                <th>5-Katlı CV F1</th>
+                                <th>Train–Test Farkı</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modelTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card img-card">
+                <h3>Test Seti Performans Karşılaştırma Grafiği</h3>
+                <img src="/grafikler/10_model_karsilastirma.png" alt="Model Karşılaştırma">
+            </div>
+
+            <div class="grid-3">
+                <div class="card img-card"><h3>Complement Naive Bayes</h3><img src="/grafikler/07_cm_complement_nb.png" alt="CM ComplementNB"></div>
+                <div class="card img-card"><h3>Karar Ağacı (Dengeli)</h3><img src="/grafikler/08_cm_decision_tree.png" alt="CM Decision Tree"></div>
+                <div class="card img-card"><h3>KNN (Kosinüs)</h3><img src="/grafikler/09_cm_knn.png" alt="CM KNN"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <span class="section-tag">HATA İNCELEMESİ</span>
+                    <h2>Yanlış Sınıflandırılan Test Kayıtları</h2>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Metin Özeti</th><th>Gerçek</th><th>Tahmin</th></tr></thead>
+                        <tbody id="hataTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 4: API TEST & RAPOR -->
+        <section id="tab-api" class="tab-panel">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-head">
+                        <span class="section-tag">REST SERVİSİ</span>
+                        <h2>Canlı API Test Konsolu</h2>
+                    </div>
+                    <p class="muted">Uç nokta: <code>POST /api/tahmin</code></p>
+                    <textarea id="apiInput" rows="3" class="mono-input">{"text": "Şirketin ihracat gelirleri arttı ve yeni yatırım kararı açıklandı."}</textarea>
+                    <div class="btn-row">
+                        <button id="btnApiTest" class="btn-primary">İstek Gönder</button>
+                    </div>
+                    <pre id="apiOutput" class="code-box">Yanıt burada görünecek...</pre>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <span class="section-tag">ENTEGRASYON</span>
+                        <h2>Örnek Python İstemci Kodu</h2>
+                    </div>
+                    <pre class="code-box">import requests
+
+url = "http://127.0.0.1:5000/api/tahmin"
+veri = {"text": "Şirket zarar açıkladı ve üretim durduruldu."}
+yanit = requests.post(url, json=veri)
+print(yanit.json())</pre>
+                    <h3 style="margin-top:18px;">Örnek cURL Komutu</h3>
+                    <pre class="code-box">curl -X POST http://127.0.0.1:5000/api/tahmin \
+  -H "Content-Type: application/json" \
+  -d "{\"text\":\"Net kar beklentileri asti.\"}"</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <span class="section-tag">PROJE DOKÜMANTASYONU</span>
+                    <h2>Otomatik Özet Proje Raporu (OZET_RAPOR.md)</h2>
+                </div>
+                <pre id="raporBox" class="code-box rapor-text">Yükleniyor...</pre>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
